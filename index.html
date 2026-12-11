@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORLD ATLAS — Interactive World Explorer</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="#" class="logo">🌍 WORLD<span>ATLAS</span></a>
+
+    <nav>
+      <a href="#home">Bosh sahifa</a>
+      <a href="#explore">Xarita</a>
+      <a href="#countries">Davlatlar</a>
+    </nav>
+
+    <button id="themeBtn" class="theme-btn">☀️</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">DUNYONI KASHF ETING</span>
+        <h1>Butun dunyo<br><span>bir joyda.</span></h1>
+        <p>Davlatlar, poytaxtlar, aholi va geografik ma’lumotlarni interaktiv xaritada o‘rganing.</p>
+        <a href="#explore" class="primary-btn">Xaritani ochish ↓</a>
+      </div>
+
+      <div class="hero-globe">
+        <div id="globeViz"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <strong id="statCountries">195</strong>
+        <span>Davlatlar</span>
+      </div>
+      <div class="stat-card">
+        <strong>7</strong>
+        <span>Qit’alar</span>
+      </div>
+      <div class="stat-card">
+        <strong>8B+</strong>
+        <span>Dunyo aholisi</span>
+      </div>
+      <div class="stat-card">
+        <strong id="savedCount">0</strong>
+        <span>Saqlangan davlatlar</span>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">INTERAKTIV EXPLORER</span>
+          <h2>Dunyo xaritasi</h2>
+        </div>
+        <div class="map-switch">
+          <button class="view-btn active" data-view="2d">2D Xarita</button>
+          <button class="view-btn" data-view="3d">3D Globus</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-panel">
+          <div class="map-toolbar">
+            <span id="mapStatus">Xarita yuklanmoqda...</span>
+            <div>
+              <button id="zoomIn" title="Kattalashtirish">+</button>
+              <button id="zoomOut" title="Kichraytirish">−</button>
+              <button id="resetMap" title="Xaritani tiklash">⟲</button>
+            </div>
+          </div>
+          <div id="worldMap"></div>
+          <div id="globePanel" class="hidden">
+            <div id="globeMain"></div>
+          </div>
+        </div>
+
+        <aside class="country-panel">
+          <div id="countryPlaceholder" class="placeholder">
+            <div class="placeholder-icon">🌐</div>
+            <h3>Davlatni tanlang</h3>
+            <p>Xaritadan davlatni bosing yoki qidiruv orqali toping.</p>
+          </div>
+
+          <div id="countryDetails" class="hidden">
+            <div class="country-title">
+              <img id="countryFlag" src="" alt="Davlat bayrog‘i">
+              <div>
+                <h2 id="countryName">—</h2>
+                <p id="countryNative">—</p>
+              </div>
+            </div>
+
+            <p id="description" class="description"></p>
+
+            <div class="detail-grid">
+              <div><small>Poytaxt</small><strong id="capital">—</strong></div>
+              <div><small>Maydoni</small><strong id="area">—</strong></div>
+              <div><small>Aholisi</small><strong id="population">—</strong></div>
+              <div><small>Qit’a</small><strong id="continent">—</strong></div>
+              <div><small>Valyuta</small><strong id="currency">—</strong></div>
+              <div><small>Tillar</small><strong id="languages">—</strong></div>
+              <div><small>Telefon kodi</small><strong id="callingCode">—</strong></div>
+              <div><small>Internet domeni</small><strong id="domain">—</strong></div>
+              <div><small>Vaqt zonasi</small><strong id="timezone">—</strong></div>
+              <div><small>Hudud</small><strong id="region">—</strong></div>
+              <div><small>Quruqlik bilan o‘ralgan</small><strong id="landlocked">—</strong></div>
+              <div><small>Chegaradosh davlatlar</small><strong id="borders">—</strong></div>
+              <div><small>Koordinatalar</small><strong id="coordinates">—</strong></div>
+            </div>
+
+            <div class="fact-box">
+              <small>Qiziqarli ma’lumot</small>
+              <p id="specialFact">—</p>
+            </div>
+
+            <div class="country-actions">
+              <button id="saveCountry">☆ Saqlash</button>
+              <a id="wikiLink" href="#" target="_blank" rel="noopener">Wikipedia ↗</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="countries">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">QIDIRUV VA SARALASH</span>
+          <h2>Davlatlarni toping</h2>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Davlat nomini yozing...">
+        <button id="searchClear">✕</button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-continent="all">Barchasi</button>
+        <button class="filter-btn" data-continent="Asia">Osiyo</button>
+        <button class="filter-btn" data-continent="Europe">Yevropa</button>
+        <button class="filter-btn" data-continent="Africa">Afrika</button>
+        <button class="filter-btn" data-continent="North America">Shimoliy Amerika</button>
+        <button class="filter-btn" data-continent="South America">Janubiy Amerika</button>
+        <button class="filter-btn" data-continent="Oceania">Okeaniya</button>
+      </div>
+
+      <div id="countryList" class="country-list"></div>
+      <button id="loadMore" class="load-more">Yana davlatlarni ko‘rsatish</button>
+    </section>
+
+    <section class="section saved-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SHAXSIY RO‘YXAT</span>
+          <h2>Saqlangan davlatlar</h2>
+        </div>
+      </div>
+      <div id="savedCountries" class="saved-list">
+        Hozircha saqlangan davlat yo‘q.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">🌍 WORLD<span>ATLAS</span></a>
+    <p>© 2026 WORLD ATLAS. Dunyo haqida ko‘proq biling.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="app.js"></script>
+</body>
+</html>
